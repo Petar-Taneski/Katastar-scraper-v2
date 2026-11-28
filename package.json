@@ -1,0 +1,24 @@
+{
+  "name": "katastar-server",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Local network app for looking up cadastral parcels and right holders on e-uslugi.katastar.gov.mk",
+  "type": "module",
+  "main": "src/server.js",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test \"test/*.test.js\"",
+    "check": "tsc -p jsconfig.json",
+    "package:win": "bash scripts/package-windows.sh"
+  },
+  "dependencies": {
+    "exceljs": "^4.4.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "typescript": "^5.6.3"
+  }
+}

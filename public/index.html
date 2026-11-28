@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="mk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Катастар пребарување</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <h1>Пребарување на парцели</h1>
+      <span class="muted" id="server-info"></span>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="card">
+      <h2>Нова листа</h2>
+      <p class="muted">
+        Вчитај датотека (.xlsx, .txt, .csv), копирај ќелии директно од Excel и залепи ги тука,
+        или напиши по еден ред: <code>Кат. општина, [Кат. оддел], Парцела, Парцела, ...</code>
+      </p>
+      <div class="row">
+        <button type="button" id="pick-file" class="secondary">Вчитај датотека</button>
+        <input type="file" id="file" accept=".xlsx,.xlsm,.txt,.csv" hidden>
+        <span id="file-name" class="muted"></span>
+      </div>
+      <textarea id="text" rows="6" placeholder="Ѓавато, Битола, 1898/1, 1901, 1902&#10;Сопотско, Ресен, 596/2, 560/8"></textarea>
+      <div class="row">
+        <input type="text" id="job-name" placeholder="Име на листата (по желба), пр. Клиент Петровски">
+        <button type="button" id="preview-btn">Провери</button>
+      </div>
+      <p id="input-error" class="error" hidden></p>
+
+      <div id="preview" hidden>
+        <h3>Преглед</h3>
+        <p id="preview-summary"></p>
+        <table class="table">
+          <thead><tr><th>Внесено</th><th>Пронајдена кат. општина</th><th>Парцели</th><th class="num">Вкупно</th></tr></thead>
+          <tbody id="preview-rows"></tbody>
+        </table>
+        <details id="skipped-box" hidden>
+          <summary id="skipped-title"></summary>
+          <ul id="skipped-list" class="muted small"></ul>
+        </details>
+        <div class="row">
+          <button type="button" id="start-btn">Започни пребарување</button>
+          <button type="button" id="cancel-preview" class="secondary">Откажи</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Листи</h2>
+      <p class="muted small">
+        Пребарувањето работи на овој компјутер-сервер. Можеш да го затвориш прелистувачот и да се вратиш подоцна.
+        Ако порталот падне, продолжува автоматски од каде што застанало.
+      </p>
+      <div id="jobs"><p class="muted">Нема листи.</p></div>
+    </section>
+  </main>
+
+  <template id="job-template">
+    <article class="job">
+      <div class="job-head">
+        <div>
+          <strong class="job-name"></strong>
+          <div class="muted small job-date"></div>
+        </div>
+        <span class="chip job-status"></span>
+      </div>
+      <div class="bar"><div class="bar-fill"></div></div>
+      <div class="small job-counts"></div>
+      <div class="small job-note"></div>
+      <div class="row job-actions">
+        <button type="button" data-act="pause" class="secondary">Пауза</button>
+        <button type="button" data-act="resume" class="secondary">Продолжи</button>
+        <button type="button" data-act="retry-failed" class="secondary">Повтори неуспешни</button>
+        <a class="button" data-act="excel">Преземи Excel</a>
+        <button type="button" data-act="delete" class="danger">Избриши</button>
+      </div>
+    </article>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>
